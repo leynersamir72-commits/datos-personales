@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Datos personales</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background: #7fb2e5; padding: 8px; }
+    td { border: 1px solid #ccc; padding: 8px; }
+    a, button { margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Datos personales</h1>
+  <a href="/personas/nuevo">+ Agregar persona</a>
+  <br><br>
+  <table>
+    <tr>
+      <th>CODIGO</th><th>NOMBRE</th><th>EDAD</th><th>CIUDAD</th><th>TELEFONO</th>
+      <th>SEXO</th><th>EMAIL</th><th>FECHANAC</th><th>SALARIO</th><th>PROFESION</th><th>ACCIONES</th>
+    </tr>
+    <% personas.forEach(p => { %>
+      <tr>
+        <td><%= p.codigo %></td>
+        <td><%= p.nombre %></td>
+        <td><%= p.edad %></td>
+        <td><%= p.ciudad %></td>
+        <td><%= p.telefono %></td>
+        <td><%= p.sexo %></td>
+        <td><%= p.email %></td>
+        <td><%= p.fechanac %></td>
+        <td><%= p.salario %></td>
+        <td><%= p.profesion %></td>
+        <td>
+          <a href="/personas/<%= p.codigo %>/editar">Editar</a>
+          <form action="/personas/<%= p.codigo %>/eliminar" method="POST" style="display:inline">
+            <button onclick="return confirm('¿Eliminar?')">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

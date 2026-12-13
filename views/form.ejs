@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    label { display: block; margin-top: 10px; }
+    input, select { padding: 6px; width: 300px; }
+  </style>
+</head>
+<body>
+  <h1><%= persona.codigo ? 'Editar' : 'Nueva' %> persona</h1>
+  <form action="<%= accion %>" method="POST">
+    <label>Nombre <input name="nombre" value="<%= persona.nombre || '' %>" required></label>
+    <label>Edad <input type="number" name="edad" value="<%= persona.edad || '' %>"></label>
+    <label>Ciudad <input name="ciudad" value="<%= persona.ciudad || '' %>"></label>
+    <label>Teléfono <input name="telefono" value="<%= persona.telefono || '' %>"></label>
+    <label>Sexo
+      <select name="sexo">
+        <option value="M" <%= persona.sexo === 'M' ? 'selected' : '' %>>M</option>
+        <option value="F" <%= persona.sexo === 'F' ? 'selected' : '' %>>F</option>
+      </select>
+    </label>
+    <label>Email <input type="email" name="email" value="<%= persona.email || '' %>"></label>
+    <label>Fecha de nacimiento <input type="date" name="fechanac" value="<%= persona.fechanac || '' %>"></label>
+    <label>Salario <input type="number" step="0.01" name="salario" value="<%= persona.salario || '' %>"></label>
+    <label>Profesión <input name="profesion" value="<%= persona.profesion || '' %>"></label>
+    <br>
+    <button type="submit">Guardar</button>
+    <a href="/">Cancelar</a>
+  </form>
+</body>
+</html>
